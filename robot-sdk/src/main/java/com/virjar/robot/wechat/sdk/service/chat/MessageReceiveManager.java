@@ -59,7 +59,7 @@ public class MessageReceiveManager {
         String talker = contentValues.getAsString("talker");
         String msgId = contentValues.getAsString("msgId");
         String createTime = contentValues.getAsString("createTime");
-        Log.i(Config.TAG, "receive  message from" + talker + " content: " + content);
+        Log.i(Config.TAG, "receive message from " + talker + " content length: " + (content != null ? content.length() : 0));
 
         for (IMListener i : imListeners) {
             try {

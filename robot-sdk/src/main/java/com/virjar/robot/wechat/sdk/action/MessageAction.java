@@ -56,7 +56,7 @@ public class MessageAction implements ActionHandler {
         wechatMessage.md5 = md5;
         Message message = Message.obtain();
         message.obj = wechatMessage;
-        Log.i(Config.TAG, "post message:" + wechatMessage);
+        Log.i(Config.TAG, "post message to: " + wechatMessage.receiverWxId);
         SEND_MESSAGE_MANAGER.sendMessage(message);
         sekiroResponse.send(CommonRes.success("收到消息发送任务"));
     }
