@@ -32,14 +32,19 @@ public class ArticleListAction implements ActionHandler {
 
     @Override
     public void handleRequest(SekiroRequest sekiroRequest, SekiroResponse sekiroResponse) {
+        if (limit == null || limit <= 0 || limit > 200) {
+            limit = 30;
+        }
+        String safeLimit = String.valueOf(limit);
         String openId = ContactDbHelper.findWxIdByNickName(nickName);
         String sql;
-        String[] params = null;
+        String[] params;
         if (StringUtils.isBlank(openId)) {
-            sql = "select * from message  order by msgId desc limit " + limit;
+            sql = "select * from message order by msgId desc limit ?";
+            params = new String[]{safeLimit};
         } else {
-            sql = "select * from message where talker=? order by msgId desc limit " + limit;
-            params = new String[]{openId};
+            sql = "select * from message where talker=? order by msgId desc limit ?";
+            params = new String[]{openId, safeLimit};
         }
         ArrayList<Map<String, Object>> messageResult = DbHelper.queryModels(sql, params, ObjectCursorMapper.instance);
         Set<Object> ret = new LinkedHashSet<>();

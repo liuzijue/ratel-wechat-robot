@@ -15,6 +15,7 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.URI;
 import java.util.concurrent.TimeUnit;
 
 import external.org.apache.commons.io.IOUtils;
@@ -31,6 +32,30 @@ public class ChatHelper {
             .connectTimeout(5, TimeUnit.SECONDS)
             .build();
 
+    private static boolean isUrlSafe(String url) {
+        try {
+            URI uri = URI.create(url);
+            String scheme = uri.getScheme();
+            if (scheme == null || (!scheme.equalsIgnoreCase("http") && !scheme.equalsIgnoreCase("https"))) {
+                return false;
+            }
+            String host = uri.getHost();
+            if (host == null) {
+                return false;
+            }
+            String hostLower = host.toLowerCase();
+            if (hostLower.equals("localhost") || hostLower.startsWith("127.")
+                    || hostLower.startsWith("10.") || hostLower.startsWith("192.168.")
+                    || hostLower.equals("0.0.0.0") || hostLower.startsWith("169.254.")
+                    || hostLower.equals("[::1]") || hostLower.startsWith("172.")) {
+                return false;
+            }
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     /**
      * 下载图片文件
      *
@@ -38,6 +63,10 @@ public class ChatHelper {
      * @param talker   聊天的对象
      */
     public static void downloadAndSendImageFile(final String imageUrl, final String talker, String md5) {
+        if (!isUrlSafe(imageUrl)) {
+            Log.w(Config.TAG, "blocked download from disallowed URL: " + imageUrl);
+            return;
+        }
         if (md5 == null) {
             md5 = "";
         }

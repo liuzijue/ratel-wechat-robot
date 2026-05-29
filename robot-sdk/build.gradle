@@ -118,7 +118,7 @@ publishing {
         // releases 仓库
         maven {
             name 'IntReleaseRepository'
-            url 'http://nexus.virjar.com/repository/maven-releases/'
+            url 'https://nexus.virjar.com/repository/maven-releases/'
             credentials {
                 username = getRepositoryUsername()
                 password = getRepositoryPassword()
@@ -127,7 +127,7 @@ publishing {
         // snapshots 仓库
         maven {
             name = 'IntSnapshotRepository'
-            url = 'http://nexus.virjar.com/repository/maven-snapshots/'
+            url = 'https://nexus.virjar.com/repository/maven-snapshots/'
             credentials {
                 username = getRepositoryUsername()
                 password = getRepositoryPassword()

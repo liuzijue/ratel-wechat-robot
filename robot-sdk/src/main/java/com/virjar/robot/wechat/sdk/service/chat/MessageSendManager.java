@@ -42,7 +42,7 @@ public class MessageSendManager extends Handler {
         if (wechatMessage == null) {
             return;
         }
-        Log.i(Config.TAG, "SendMessageHandler receive send message:" + wechatMessage);
+        Log.i(Config.TAG, "SendMessageHandler receive send message to: " + wechatMessage.receiverWxId);
         sendMessage(wechatMessage);
         try {
             if (!StringUtils.equals(wechatMessage.receiverWxId, lastReceiver)) {
